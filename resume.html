@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume | Your Name</title>
+  <meta name="claude:search" content="A minimal personal portfolio website template with a home page, projects list and resume page. Black-on-white text layout with a simple top navigation and footer links. Similar to a developer or student portfolio starter.">
+  <!-- EDIT: this text shows up in Google results and link previews -->
+  <meta name="description" content="Short one-line description of you.">
+  <meta property="og:title" content="Resume | Your Name">
+  <meta property="og:description" content="Short one-line description of you.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <!-- EDIT: your name -->
+      <a class="brand" href="index.html">Your Name</a>
+      <nav>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html" aria-current="page">Resume</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Resume</h1>
+      <!-- EDIT: drop your resume PDF into this folder, name it resume.pdf, and this button will work -->
+      <a class="button" href="resume.pdf" target="_blank" rel="noopener">Download PDF</a>
+
+      <h2>Experience</h2>
+      <ul class="list">
+        <li class="item">
+          <div class="item-head">
+            <span class="item-title">Job Title &middot; Company</span>
+            <span class="item-meta">2025 &ndash; Now</span>
+          </div>
+          <p>What you did, in one line. Lead with impact.</p>
+        </li>
+        <li class="item">
+          <div class="item-head">
+            <span class="item-title">Job Title &middot; Company</span>
+            <span class="item-meta">2023 &ndash; 2025</span>
+          </div>
+          <p>Another role or internship.</p>
+        </li>
+      </ul>
+
+      <h2>Education</h2>
+      <ul class="list">
+        <li class="item">
+          <div class="item-head">
+            <span class="item-title">Degree, Major &middot; School</span>
+            <span class="item-meta">2021 &ndash; 2025</span>
+          </div>
+          <p>Honors, relevant coursework, or activities.</p>
+        </li>
+      </ul>
+
+      <h2>Skills</h2>
+      <p class="muted">Skill one, skill two, skill three, tool, language, etc.</p>
+    </main>
+
+    <footer>
+      <span>&copy; <span id="year">2026</span> Your Name</span>
+      <span>
+        <!-- EDIT: same links as on the home page -->
+        <a href="https://github.com/your-username">GitHub</a> &middot;
+        <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a> &middot;
+        <a href="mailto:you@example.com">Email</a>
+      </span>
+    </footer>
+  </div>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

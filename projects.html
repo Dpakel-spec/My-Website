@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Your Name</title>
+  <meta name="claude:search" content="A minimal personal portfolio website template with a home page, projects list and resume page. Black-on-white text layout with a simple top navigation and footer links. Similar to a developer or student portfolio starter.">
+  <!-- EDIT: this text shows up in Google results and link previews -->
+  <meta name="description" content="Short one-line description of you.">
+  <meta property="og:title" content="Projects | Your Name">
+  <meta property="og:description" content="Short one-line description of you.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <!-- EDIT: your name -->
+      <a class="brand" href="index.html">Your Name</a>
+      <nav>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Projects</h1>
+      <p class="muted">Things I've built. <!-- EDIT: change this intro --></p>
+
+      <!-- To add a project: copy one whole <li class="item"> ... </li> block and paste it below -->
+      <ul class="list">
+        <li class="item">
+          <div class="item-head">
+            <span class="item-title"><a href="https://github.com/your-username/project-one">Project One</a></span>
+            <span class="item-meta">2026</span>
+          </div>
+          <p>One or two sentences on what it does and why it's interesting.</p>
+          <div class="tags"><span>Python</span><span>Data</span></div>
+        </li>
+        <li class="item">
+          <div class="item-head">
+            <span class="item-title"><a href="https://github.com/your-username/project-two">Project Two</a></span>
+            <span class="item-meta">2025</span>
+          </div>
+          <p>What problem it solves, what you learned, or a result you're proud of.</p>
+          <div class="tags"><span>JavaScript</span><span>Web</span></div>
+        </li>
+        <li class="item">
+          <div class="item-head">
+            <span class="item-title"><a href="#">Project Three</a></span>
+            <span class="item-meta">2025</span>
+          </div>
+          <p>Keep each description short. Link to the code, a live demo, or a write-up.</p>
+          <div class="tags"><span>Design</span></div>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <span>&copy; <span id="year">2026</span> Your Name</span>
+      <span>
+        <!-- EDIT: same links as on the home page -->
+        <a href="https://github.com/your-username">GitHub</a> &middot;
+        <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a> &middot;
+        <a href="mailto:you@example.com">Email</a>
+      </span>
+    </footer>
+  </div>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
