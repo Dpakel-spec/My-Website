@@ -105,11 +105,11 @@ nav { align-items: center; }
 }
 
 
-/* Content page: animated "Coming soon..." */
+/* Content page: animated "Coming soon..." in pixel font */
 .soon-wrap { display: flex; align-items: center; justify-content: center; min-height: 50vh; }
-.soon { font-size: clamp(36px, 8vw, 64px); letter-spacing: -0.02em; margin: 0; white-space: nowrap; }
-.soon span { display: inline-block; animation: soon-wave 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * 0.08s); }
-.soon .dot { animation: soon-dot 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * 0.25s); }
-@keyframes soon-wave { 0%, 60%, 100% { transform: translateY(0); opacity: 1; } 30% { transform: translateY(-12px); opacity: .55; } }
+.soon { font-family: "Silkscreen", monospace; font-weight: 400; font-size: clamp(26px, 6.5vw, 52px); letter-spacing: 0; margin: 0; white-space: nowrap; -webkit-font-smoothing: none; }
+.soon span { display: inline-block; animation: soon-wave 2.4s steps(4, end) infinite; animation-delay: calc(var(--i) * 0.1s); }
+.soon .dot { animation: soon-dot 1.2s steps(2, end) infinite; animation-delay: calc(var(--i) * 0.3s); }
+@keyframes soon-wave { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-12px); } }
 @keyframes soon-dot { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .soon span, .soon .dot { animation: none; } }
