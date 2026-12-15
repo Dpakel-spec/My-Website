@@ -7,9 +7,12 @@
   --accent: #171717;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+/* Dark colors: used when the visitor picks dark mode, or their device is in dark mode */
+:root[data-theme="dark"] { --bg: #0a0a0a; --text: #ededed; --muted: #9a9a9a; --line: #262626; --accent: #ededed; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0a0a0a; --text: #ededed; --muted: #9a9a9a; --line: #262626; --accent: #ededed; }
+  :root:not([data-theme="light"]) { --bg: #0a0a0a; --text: #ededed; --muted: #9a9a9a; --line: #262626; --accent: #ededed; }
 }
+body { transition: background-color .25s, color .25s; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -84,4 +87,18 @@ footer .icons svg { width: 18px; height: 18px; }
 .resume-head .button { margin-top: 0; }
 .resume-page { display: block; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.35); border: 1px solid var(--line); }
 .resume-page img { display: block; width: 100%; height: auto; background: #fff; }
+
+
+/* Light / dark mode button */
+nav { align-items: center; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.theme-toggle:hover { color: var(--text); border-color: var(--text); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
 
