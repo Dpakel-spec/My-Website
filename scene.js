@@ -135,8 +135,6 @@
     let n; do { n = Math.floor(Math.random() * scenes.length); } while (n === cur);
     cur = n; show(); if (still) scenes[cur].draw(0, 0);
   });
-  cv.addEventListener("pointermove", e => { const b = cv.getBoundingClientRect(); tmx = ((e.clientX - b.left) / b.width - 0.5) * 2; });
-  cv.addEventListener("pointerleave", () => { tmx = 0; });
 
   function frame(ms) {
     mx += (tmx - mx) * 0.08;
