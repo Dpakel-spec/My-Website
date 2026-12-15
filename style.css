@@ -70,3 +70,8 @@ footer a:hover { color: var(--text); }
 .icons svg { width: 24px; height: 24px; display: block; }
 footer .icons { margin-top: 0; gap: 14px; }
 footer .icons svg { width: 18px; height: 18px; }
+
+
+/* Liquid animation */
+.goo { height: 340px; margin-top: 40px; border-radius: 16px; overflow: hidden; touch-action: pan-y; }
+.goo svg { display: block; }
