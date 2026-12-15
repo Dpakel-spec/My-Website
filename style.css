@@ -104,3 +104,12 @@ nav { align-items: center; }
   :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
 }
 
+
+/* Content page: animated "Coming soon..." */
+.soon-wrap { display: flex; align-items: center; justify-content: center; min-height: 50vh; }
+.soon { font-size: clamp(36px, 8vw, 64px); letter-spacing: -0.02em; margin: 0; white-space: nowrap; }
+.soon span { display: inline-block; animation: soon-wave 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * 0.08s); }
+.soon .dot { animation: soon-dot 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * 0.25s); }
+@keyframes soon-wave { 0%, 60%, 100% { transform: translateY(0); opacity: 1; } 30% { transform: translateY(-12px); opacity: .55; } }
+@keyframes soon-dot { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .soon span, .soon .dot { animation: none; } }
