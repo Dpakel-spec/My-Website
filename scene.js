@@ -124,6 +124,98 @@
           rect(X, y, 3, 18, "#2e3a1f"); rect(X - 4, y + 5, 2, 6, "#2e3a1f"); rect(X - 4, y + 10, 5, 2, "#2e3a1f"); rect(X + 5, y + 3, 2, 6, "#2e3a1f"); rect(X + 2, y + 8, 4, 2, "#2e3a1f"); });
         for (let x = 0; x < W; x += 7) if (Math.sin(t * 3 + x) > 0.9) px(x, 96 + (x % 9), "#ffd9a0");
       } },
+
+     { name: "Northern lights", init() {
+        const r = seeded(51); this.stars = Array.from({ length: 70 }, () => [r() * W, r() * 60, r()]);
+        this.hills = ridge(53, 70, 6, 3); this.pines = Array.from({ length: 22 }, () => [r() * W, 66 + r() * 10, 3 + r() * 4]);
+      },
+      draw(t, mx) {
+        bands(["#030712", "#06101f", "#0a172b", "#0e1f38"]);
+        this.stars.forEach(([x, y, p]) => { if (Math.sin(t * 1.5 + p * 50) > -0.5) px(x, y, "#c9d4ff"); });
+        const ac = ["#1fe0a0", "#22c4b0", "#3a8fd0", "#8a5ce0"];
+        for (let x = 0; x < W; x++) for (let k = 0; k < 3; k++) {
+          const base = 18 + k * 9 + Math.sin(x * 0.04 + t * 0.6 + k * 2) * 8 + Math.sin(x * 0.11 - t * 0.9) * 3;
+          const len = 6 + Math.sin(x * 0.07 + t + k) * 4;
+          for (let i = 0; i < len; i++) if ((x + i + k) % 2 === 0 || i < 2) px(x, base + i, ac[(k + (i > len * 0.6 ? 1 : 0)) % 4]);
+        }
+        fillRidge(this.hills, 0, "#05080f");
+        this.pines.forEach(([x, y, h]) => { for (let i = 0; i < h * 3; i++) rect(x - (i / 3 | 0), y - h * 3 + i, (i / 3 | 0) * 2 + 1, 1, "#05080f"); });
+        rect(0, 80, W, H - 80, "#071224");
+        for (let y = 82; y < H; y += 2) for (let x = 0; x < W; x++) {
+          const k = (x >> 5) % 3, base = 82 + (60 - (18 + k * 9 + Math.sin(x * 0.04 + t * 0.6 + k * 2) * 8)) * 0.35;
+          if (Math.abs(y - base) < 4 && Math.sin(x * 0.5 + t * 3 + y) > 0.2) px(x, y, ac[k]);
+          else if (Math.sin(x * 0.3 + t * 1.5 + y * 2) > 0.92) px(x, y, "#1a2c4a");
+        }
+      } },
+
+    { name: "Cherry blossoms", init() {
+        const r = seeded(61); this.petals = Array.from({ length: 70 }, () => [r() * W, r() * H, 0.5 + r(), r() * 6]);
+        this.blooms = Array.from({ length: 160 }, () => { const a = r() * 6.28, d = Math.sqrt(r()); return [60 + Math.cos(a) * d * 40, 34 + Math.sin(a) * d * 22, r()]; });
+      },
+      draw(t, mx) {
+        bands(["#fde4ec", "#fbd3e0", "#f8c3d6", "#f3b4cc"]);
+        disc(150, 26, 10, "#fff6f0");
+        fillRidge(ridge(63, 82, 5, 2), 0, "#d7a3c2");
+        rect(0, 92, W, H - 92, "#8fb88a"); rect(0, 92, W, 2, "#a7cc9c");
+        rect(57, 40, 6, 54, "#5a3b3b"); rect(48, 52, 10, 3, "#5a3b3b"); rect(62, 46, 12, 3, "#5a3b3b"); rect(54, 88, 12, 4, "#5a3b3b");
+        this.blooms.forEach(([x, y, p]) => { const sway = Math.sin(t + y * 0.1) * 0.8; rect(x + sway, y, 3, 2, p > 0.7 ? "#ffd6e6" : p > 0.3 ? "#f49ac1" : "#e2779f"); });
+        this.petals.forEach(([x, y, s, p]) => { const Y = wrap(y + t * 6 * s, H), X = wrap(x + t * 10 * s + Math.sin(t * 2 + p) * 4, W); px(X, Y, "#f07aa8"); if (Math.sin(t * 3 + p) > 0) px(X + 1, Y, "#ffc2d9"); });
+      } },
+
+    { name: "Coral reef", init() {
+        const r = seeded(71); this.bubbles = Array.from({ length: 25 }, () => [r() * W, r() * H, 0.5 + r()]);
+        this.fish = Array.from({ length: 7 }, (_, i) => [r() * W, 20 + r() * 55, 0.6 + r(), ["#ff8a3c", "#ffd23c", "#3cd6ff", "#ff5f8a"][i % 4], r() < 0.5 ? 1 : -1]);
+        this.kelp = Array.from({ length: 10 }, () => [r() * W, 20 + r() * 30]);
+        this.coral = Array.from({ length: 12 }, (_, i) => [i * 17 + r() * 8, ["#ff6f91", "#ff9671", "#c06cff", "#ffc75f"][i % 4], 4 + r() * 6]);
+      },
+      draw(t, mx) {
+        bands(["#0a5c8a", "#0a4f7a", "#09426a", "#08365a", "#072b4a", "#06223c"]);
+        for (let i = 0; i < 6; i++) { const x = wrap(i * 40 + t * 4, W + 20) - 10; for (let y = 0; y < 60; y++) if ((y + i) % 3) px(x + y * 0.4, y, "#1a7aa8"); }
+        this.kelp.forEach(([x, h]) => { for (let y = 0; y < h; y++) rect(x + Math.sin(t * 1.5 + y * 0.2 + x) * (y * 0.08), H - 8 - y, 2, 1, y % 4 ? "#2f8f4e" : "#3fae5e"); });
+        rect(0, H - 9, W, 9, "#c9a86a"); for (let x = 0; x < W; x += 5) px(x, H - 8 + (x % 3), "#e3c78a");
+        this.coral.forEach(([x, c, h]) => { rect(x, H - 9 - h, 2, h, c); rect(x - 2, H - 9 - h * 0.7, 2, 2, c); rect(x + 2, H - 9 - h * 0.8, 2, 2, c); disc(x + 1, H - 9 - h, 2, c); });
+        this.fish.forEach(([x, y, s, c, d]) => {
+          const X = wrap(x + t * 12 * s * d, W + 20) - 10, Y = y + Math.sin(t * 2 + x) * 2;
+          rect(X, Y, 6, 3, c); rect(X + 1, Y - 1, 4, 1, c); rect(X + 1, Y + 3, 4, 1, c);
+          const tail = d > 0 ? X - 2 : X + 6; rect(tail, Y - 1, 2, 5, c); px(d > 0 ? X + 4 : X + 1, Y + 1, "#06223c");
+        });
+        this.bubbles.forEach(([x, y, s]) => { const Y = wrap(y - t * 8 * s, H), X = x + Math.sin(t * 2 + y) * 2; px(X, Y, "#bfefff"); });
+      } },
+
+    { name: "Lighthouse", init() {
+        const r = seeded(81); this.stars = Array.from({ length: 50 }, () => [r() * W, r() * 50, r()]);
+      },
+      draw(t, mx) {
+        bands(["#0c1030", "#141a44", "#1d2558", "#26306b"]);
+        this.stars.forEach(([x, y, p]) => { if (Math.sin(t * 2 + p * 30) > -0.4) px(x, y, "#e8ecff"); });
+        const lx = 140, ly = 36, a = t * 0.9;
+        const dir = Math.cos(a), spread = Math.sin(a);
+        if (Math.abs(spread) < 0.98) for (let i = 4; i < 160; i++) { const w = i * 0.18; for (let j = -w; j <= w; j++) { const X = lx + dir * i, Y = ly + j + spread * i * 0.1; if (((X | 0) + (Y | 0)) % 2 === 0) px(X, Y, "#fff3b0"); } }
+        rect(0, 70, W, H - 70, "#0d1a3a");
+        for (let y = 72; y < H; y += 2) for (let x = 0; x < W; x++) if (Math.sin(x * 0.25 + t * 2 + y * 2) + Math.sin(x * 0.05 - t) > 1.4) px(x, y, "#2b3f7a");
+        for (let y = 68; y < 84; y++) { const w = 10 + (y - 68) * 1.6; rect(lx - w + Math.sin(y) * 2, y, w * 2, 1, "#0a0f22"); }
+        for (let y = 40; y < 72; y++) { const w = 5 + (y - 40) * 0.12; rect(lx - w, y, w * 2, 1, ((y / 5) | 0) % 2 ? "#e9e6f0" : "#d0434b"); }
+        rect(lx - 6, 32, 12, 8, "#2a2f4a"); rect(lx - 4, 33, 8, 6, "#fff3b0"); rect(lx - 7, 29, 14, 3, "#d0434b"); rect(lx - 3, 26, 6, 3, "#d0434b");
+      } },
+
+    { name: "Rainy street", init() {
+        const r = seeded(91); this.drops = Array.from({ length: 160 }, () => [r() * W, r() * H, 0.7 + r() * 0.6]);
+        this.blds = []; let x = 0; while (x < W) { const w = 18 + r() * 20 | 0; this.blds.push([x, w, 30 + r() * 40 | 0, Array.from({ length: 60 }, () => r() < 0.4)]); x += w + 1; }
+      },
+      draw(t, mx) {
+        bands(["#141826", "#1a1f30", "#20263a", "#262d44"]);
+        this.blds.forEach(([x, w, h, win]) => { const y = 82 - h; rect(x, y, w, h, "#10131f"); let k = 0; for (let wy = y + 4; wy < 78; wy += 5) for (let wx = x + 3; wx < x + w - 3; wx += 4) if (win[k++ % 60]) rect(wx, wy, 2, 2, "#e8a64a"); });
+        rect(0, 82, W, H - 82, "#1b1f2c");
+        [[40, "#ff4fa3"], [150, "#4fd8ff"]].forEach(([x, c], i) => {
+          rect(x, 50, 2, 32, "#3a3f55"); rect(x - 3, 48, 8, 3, "#3a3f55");
+          const on = Math.sin(t * 6 + i * 9) > -0.95; if (on) { rect(x - 2, 51, 6, 1, c); for (let y = 84; y < H; y += 2) if (Math.sin(y + t * 3 + x) > -0.2) rect(x - 3 + Math.sin(t * 4 + y) * 1.5, y, 7, 1, c); }
+        });
+        rect(84, 60, 26, 7, "#2a1d3a"); if (Math.sin(t * 2) > -0.7) { rect(86, 62, 22, 3, "#ffcf4f"); }
+        const cx = wrap(t * 22, W + 40) - 20; rect(cx, 90, 16, 4, "#c0392b"); rect(cx + 3, 87, 9, 3, "#c0392b"); rect(cx + 5, 88, 5, 2, "#7fb3d5"); px(cx + 15, 91, "#fff6c8"); px(cx, 91, "#ff3030");
+        for (let y = 95; y < H; y += 2) if (Math.sin(y * 3 + t * 4) > 0) rect(cx, y, 16, 1, "#5a2a2a");
+        this.drops.forEach(([x, y, s]) => { const Y = wrap(y + t * 90 * s, H), X = wrap(x - Y * 0.15, W); px(X, Y, "#7d8bb5"); px(X - 0.15, Y - 1, "#4c5677"); });
+      } },   
+    
   ];
 
   scenes.forEach(s => s.init());
