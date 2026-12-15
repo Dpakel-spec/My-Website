@@ -308,6 +308,61 @@
         this.pads.forEach(([x, y, r, p]) => { const X = x + Math.sin(t * 0.3 + p) * 1.5; disc(X, y, r, "#3f9a4a"); disc(X - 1, y - 1, r - 2, "#55b85a"); rect(X, y - r, 1, r, "#0f4a4a"); if (p > 4) { disc(X + 2, y - 2, 2, "#ffb7d5"); px(X + 2, y - 2, "#fff1a0"); } });
         for (let i = 0; i < 3; i++) { const k = wrap(t * 0.5 + i / 3, 1), rr = k * 14, cx = [40, 150, 100][i], cy = [30, 80, 20][i]; for (let a = 0; a < 6.28; a += 0.15) if (k < 0.85) px(cx + Math.cos(a) * rr * 1.4, cy + Math.sin(a) * rr * 0.7, "#7fc8bf"); }
       } },   
+
+    { name: "Campfire", init() {
+        const r = seeded(161); this.stars = Array.from({ length: 70 }, () => [r() * W, r() * 60, r()]);
+        this.sparks = Array.from({ length: 30 }, () => [r() * 10 - 5, r(), 0.5 + r()]);
+        this.trees = Array.from({ length: 16 }, (_, i) => [i * 13 + r() * 6, 50 + r() * 14, 5 + r() * 4]);
+      },
+      draw(t, mx) {
+        bands(["#05060f", "#080a18", "#0c0f22", "#10142c"]);
+        this.stars.forEach(([x, y, p]) => { if (Math.sin(t * 2 + p * 30) > -0.4) px(x, y, p > 0.85 ? "#ffffff" : "#8f98c8"); });
+        this.trees.forEach(([x, top, w]) => { for (let y = top; y < 86; y++) { const h = Math.min(w, (y - top) * 0.5) | 0; rect(x - h, y, h * 2 + 1, 1, "#05070d"); } });
+        rect(0, 84, W, H - 84, "#0d0a0c");
+        const fx = 96, fy = 94, fl = Math.sin(t * 9) * 0.5 + Math.sin(t * 13) * 0.5;
+        disc(fx, fy - 2, 26 + fl * 2, "#1a0f0c"); disc(fx, fy - 2, 18 + fl * 2, "#24130e");
+        rect(fx - 9, fy + 2, 18, 3, "#4a2c1c"); rect(fx - 7, fy, 14, 2, "#5e3a24");
+        for (let y = 0; y < 16; y++) { const w = (16 - y) * 0.45 + Math.sin(t * 12 + y) * 1.2; rect(fx - w + Math.sin(t * 7 + y * 0.6) * (y * 0.15), fy - y, w * 2, 1, y < 4 ? "#ff6a1a" : y < 9 ? "#ffa52e" : "#ffe27a"); }
+        this.sparks.forEach(([dx, p, s]) => { const k = wrap(t * 0.5 * s + p, 1); if (k < 0.8) px(fx + dx + Math.sin(t * 3 + p * 9) * k * 8, fy - 14 - k * 50, k < 0.4 ? "#ffd36a" : "#ff7a2a"); });
+        for (let y = 0; y < 14; y++) rect(54 - y, 74 + y, y * 2 + 1, 1, y > 10 ? "#5a3e2a" : "#7a5a3a");
+        rect(140, 82, 10, 6, "#2a1f1a"); rect(138, 80, 14, 2, "#3a2a20");
+      } },
+
+    { name: "Thunderstorm", init() {
+        const r = seeded(171); this.drops = Array.from({ length: 180 }, () => [r() * W, r() * H, 0.8 + r() * 0.5]);
+        this.clouds = Array.from({ length: 10 }, () => [r() * W, r() * 20, 18 + r() * 20]);
+        this.hills = ridge(173, 84, 6, 2); this.bolt = [];
+      },
+      draw(t, mx) {
+        const cyc = wrap(t, 4), flash = cyc < 0.12 || (cyc > 0.2 && cyc < 0.26);
+        if (cyc < 0.05 && !this.bolt.length) { const r = seeded((t * 1000) | 0); let x = 40 + r() * 110, y = 18; this.bolt = []; while (y < 84) { this.bolt.push([x, y]); x += (r() - 0.5) * 8; y += 2 + r() * 3; } }
+        if (cyc > 0.3) this.bolt = [];
+        bands(flash ? ["#6a7090", "#7a80a0", "#8a90b0", "#9aa0c0"] : ["#14161f", "#1a1d29", "#212535", "#282c40"]);
+        this.clouds.forEach(([x, y, w]) => { const X = wrap(x + t * 2, W + 40) - 20; disc(X, y, w * 0.4, flash ? "#4a4e66" : "#0c0e16"); });
+        if (cyc < 0.3) this.bolt.forEach(([x, y], i) => { const n = this.bolt[i + 1]; if (n) for (let k = 0; k < 4; k++) { const X = x + (n[0] - x) * k / 4, Y = y + (n[1] - y) * k / 4; px(X, Y, "#ffffff"); px(X + 1, Y, "#c9d4ff"); } });
+        fillRidge(this.hills, 0, flash ? "#3a4a3a" : "#0d130f");
+        rect(150, 66, 2, 20, flash ? "#2a2018" : "#08060a"); disc(151, 64, 7, flash ? "#2d4a2d" : "#0a100c");
+        rect(30, 74, 12, 10, flash ? "#5a4a40" : "#110d0d"); for (let i = 0; i < 7; i++) rect(29 + i, 73 - i, 14 - i * 2, 1, flash ? "#6a3a3a" : "#150b0b");
+        if (!flash) rect(34, 77, 3, 3, "#ffcf6a");
+        this.drops.forEach(([x, y, s]) => { const Y = wrap(y + t * 110 * s, H), X = wrap(x - Y * 0.25, W); px(X, Y, flash ? "#e0e6ff" : "#5a6688"); px(X + 0.25, Y - 1, flash ? "#b0b8d8" : "#3a4460"); });
+      } },
+
+    { name: "Lantern festival", init() {
+        const r = seeded(181); this.lan = Array.from({ length: 22 }, () => [r() * W, r() * (H + 40), 0.3 + r() * 0.5, 2 + (r() * 2 | 0), r() * 6]);
+        this.hills = ridge(183, 74, 5, 2);
+      },
+      draw(t, mx) {
+        bands(["#0a0820", "#130d30", "#1e1240", "#2a1848", "#3a1e4e"]);
+        for (let i = 0; i < 40; i++) px((i * 53) % W, (i * 29) % 50, "#a99adf");
+        fillRidge(this.hills, 0, "#120c20");
+        rect(0, 78, W, H - 78, "#0c0a1c");
+        this.lan.forEach(([x, y, s, sz, p]) => {
+          const Y = wrap(y - t * 4 * s, H + 40) - 20, X = x + Math.sin(t * 0.6 + p) * 3, glow = Math.sin(t * 4 + p) > -0.6;
+          if (Y < 76) { rect(X - sz, Y - sz, sz * 2 + 1, sz * 2 + 2, glow ? "#ffb347" : "#f09a3a"); rect(X - sz + 1, Y - sz + 1, sz * 2 - 1, sz * 2, glow ? "#ffd27a" : "#ffbe5c"); px(X, Y + sz + 1, "#ff7a2a"); }
+          const ry = 156 - Y; if (Y < 76 && ry > 79 && ry < H) { if (Math.sin(t * 3 + ry + x) > -0.2) rect(X - sz + Math.sin(t * 2 + ry) * 1.5, ry, sz * 2, 1, "#c97a3a"); }
+        });
+        rect(70, 84, 22, 2, "#2a1a30"); rect(74, 82, 14, 2, "#3a2440"); px(81, 80, "#ffd27a"); rect(80, 81, 3, 1, "#ffb347");
+      } },    
     
   ];
 
