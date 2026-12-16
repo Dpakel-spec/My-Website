@@ -28,7 +28,7 @@ const POSTS = [
     body: `
 Welcome to my daily log. This is where I'll share things I'm thinking about and find interesting.
 
-The plan is simple: one short post a day. Some days it'll be a market move I'm trying to understand, other days an idea, a tool, or a fit. Let's see how long the streak lasts.
+The plan is simple: one short post a day; let's see how long the streak lasts.
 `
   },
 
