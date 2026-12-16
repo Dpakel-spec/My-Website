@@ -144,3 +144,4 @@ nav { align-items: center; }
 @media (max-width: 560px) { .log-cal { margin-left: 0; } .log-cal-label { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .log-cursor { animation: none; } }
 
+.log-tags, .log-filters { display: none; }
