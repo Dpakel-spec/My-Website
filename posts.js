@@ -26,7 +26,9 @@ const POSTS = [
     title: "Day two",
     tags: [],
     body: `
-Today I've thought a lot about how luck comes with consistency. For lack of a better phrase, luck runs parallel to how consistent you are with whatever you're trying to accomplish. There is an element of being "lucky," but you make your own luck. People often assume that those doing better than them just got lucky, but that isn't true. If you stay consistent with whatever you're doing, the "luck" will come.
+Today I've thought a lot about how luck comes with consistency. For lack of a better phrase, luck runs parallel to how consistent you are with whatever you're trying to accomplish. 
+
+There is an element of being "lucky," but you make your own luck. People often assume that those doing better than them just got lucky, but that isn't true. If you stay consistent with whatever you're doing, the "luck" will come.
 `
   },
 
