@@ -22,9 +22,18 @@
 const POSTS = [
 
   {
+    date: "2026-12-17",
+    title: "Day two",
+    tags: [],
+    body: `
+Today I realized that luck comes with consistency. For lack of better phrasing, luck runs parallel with how consistent you are with whatever you are trying to accomplish. There is an element of being "lucky," but you make your own luck. If you stay consistent with whatever you are doing, the "luckiness" that people think others who are doing better than them automatically receive (which isn't true) will come.
+`
+  },
+
+  {
     date: "2026-12-16",
     title: "Day one",
-    tags: ["life"],
+    tags: [],
     body: `
 Welcome to my daily log. This is where I'll share things I'm thinking about and find interesting.
 
