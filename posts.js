@@ -28,7 +28,7 @@ const POSTS = [
     body: `
 I'm convinced there's an unwritten rule between siblings: if you're at a food place, you're expected to bring something back for your brother or sister. 
 
-It's caused more arguments between my brother and me than anything else. I mean, that guy was pissed this morning when I came home without a burrito for him, like he'd been counting on it. Lesson learned. I'll remember next time, but nobody ever told me this rule existed.
+It's caused more arguments between my brother and me than anything else. I mean, that guy was pissed this morning when I came home without a burrito for him. Lesson learned. I'll remember next time, but I had to learn this unwritten rule the hard way.
 `
   },
 
