@@ -21,6 +21,18 @@
 
 const POSTS = [
 
+    {
+    date: "2026-12-20",
+    title: "Day five",
+    tags: [],
+    body: `
+I find it almost impossible to transfer the feelings of nervousness into excitement. I really don't know how people do it; they probably have the mental fortitude of Andrew Huberman or something.
+
+Whoever has an answer to this has got to let me know, because I personally don't know how to switch my brain to think that those nervous feelings are anything else other than just straight-up fear. But then the question becomes: fear of what? Because you're really just afraid of your own thoughts about unrealistic outcomes.
+`
+  },
+
+
   {
     date: "2026-12-19",
     title: "Day four",
