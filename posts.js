@@ -26,7 +26,7 @@ const POSTS = [
     title: "Day four",
     tags: [],
     body: `
-Today I went to San Francisco with my family, and I let a bad mood follow me the entire trip. It had nothing to do with SF or the people I was with, but I didn't keep it in check, and that negativity spilled onto them.
+I went to San Francisco with my family today, and I let a bad mood follow me the entire trip. It had nothing to do with SF or the people I was with, but I didn't keep it in check, and that negativity spilled onto them.
 
 Moments like this don't come around often. Don't let one bad mood about something else take away from the people and places right in front of you.
 `
