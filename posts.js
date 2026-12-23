@@ -21,6 +21,18 @@
 
 const POSTS = [
 
+ {
+    date: "2026-12-21",
+    title: "Day six",
+    tags: [],
+    body: `
+I've been constantly thinking about what's going to happen to the market once we step into 2027. Are we going to see AI live up to the hype, or are we in for a sweet sweet reality check.
+
+Regardless, nobody knows. That is the sole reason why I am staying consistent instead of trying to time it.
+
+`
+  },
+
     {
     date: "2026-12-20",
     title: "Day five",
