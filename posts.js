@@ -21,6 +21,17 @@
 
 const POSTS = [
 
+  {
+    date: "2026-12-22",
+    title: "Day seven",
+    tags: [],
+    body: `
+I'm on the verge of bringing my dog with me back to college. Being away from her for so long has made me realize how much of my sense of home is tied to her, not to a house or a city.
+
+Now I just have to figure out if my newly packed Spring '27 schedule, VSQ, and Matthew Neil are ready for her to be living among us.
+
+  },
+
  {
     date: "2026-12-21",
     title: "Day six",
