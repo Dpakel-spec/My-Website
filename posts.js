@@ -22,6 +22,18 @@
 const POSTS = [
 
   {
+    date: "2026-12-23",
+    title: "Day eight",
+    tags: [],
+    body: `
+Today I was quickly reminded why to never go shopping two days before Christmas. Couldn't even find a single bit of parking at a grocery store, let alone the mall.
+
+I think it paints a bigger picture of society: everyone, or at least the majority of people, waits until the very last minute to do anything. (Including me)
+
+`
+  },
+
+  {
     date: "2026-12-22",
     title: "Day seven",
     tags: [],
