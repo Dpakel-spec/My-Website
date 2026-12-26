@@ -21,6 +21,29 @@
 
 const POSTS = [
 
+   {
+    date: "2026-12-25",
+    title: "Day ten",
+    tags: [],
+    body: `
+To everyone working at the stores that are open today, you all deserve nothing but the best. While the rest of us are home with family, they're giving up their holiday so we can grab whatever we forgot.
+
+If anyone's earning a big holiday raise, it's them. Be extra nice to whoever's working the register today.
+`
+  },
+
+  {
+    date: "2026-12-24",
+    title: "Day nine",
+    tags: [],
+    body: `
+The people behind the NORAD Santa Tracker don't get enough credit. My brother and I would be glued to that map every Christmas Eve, watching Santa fly around the world. It made the whole thing feel real.
+
+It's crazy how something that simple can stick with you for years. Huge shoutout to everyone who keeps that magic going for kids every year.
+
+`
+  },
+
   {
     date: "2026-12-23",
     title: "Day eight",
