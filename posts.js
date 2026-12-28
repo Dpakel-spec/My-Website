@@ -43,7 +43,7 @@ That's definitely something I'd be happy to invest my money in.
 
 It still feels crazy to me that I've been in the same friend group for almost 12 years.
 
-I don't plan on losing these connections ever either. I'm grateful to have these people still in my life.
+I don't plan on losing these connections ever either. I'm grateful to have these people in my life.
 
 `
   },
