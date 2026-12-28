@@ -21,6 +21,34 @@
 
 const POSTS = [
 
+{
+    date: "2026-12-27",
+    title: "Day twelve",
+    tags: [],
+    body: `
+
+My town needs more coffee shops. There are genuinely two on this side of the city. I think that definitely isn't enough to compensate for the number of coffee addicts out here (me included).
+
+That's definitely something I'd be happy to invest my money in.
+
+`
+  },
+
+
+{
+    date: "2026-12-26",
+    title: "Day eleven",
+    tags: [],
+    body: `
+
+It still feels crazy to me that I've been in the same friend group for almost 12 years.
+
+I don't plan on losing these connections ever either. I'm grateful to have these people still in my life.
+
+`
+  },
+
+
    {
     date: "2026-12-25",
     title: "Day ten",
