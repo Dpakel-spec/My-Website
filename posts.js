@@ -27,7 +27,7 @@ const POSTS = [
     tags: [],
     body: `
 
-My town needs more coffee shops. There are genuinely two on this side of the city. I think that definitely isn't enough to compensate for the number of coffee addicts out here (me included).
+My hometown needs more coffee shops. There are genuinely two. I think that definitely isn't enough to compensate for the number of coffee addicts out here (me included).
 
 That's definitely something I'd be happy to invest my money in.
 
