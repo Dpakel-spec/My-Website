@@ -28,7 +28,7 @@ const POSTS = [
     body: `
 Didn't realize I would be sailing a boat on the highway today. Why is there so much rain in California right now?
 
-I'd prefer not to sail the seven seas when running errands; thanks so much for the false hope of living in the good old sunny California.
+I'd prefer not to sail the seven seas when running errands; thanks so much for the false advertising, good old sunny California.
 
 
 `
