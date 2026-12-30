@@ -22,6 +22,45 @@
 const POSTS = [
 
 {
+    date: "2026-12-30",
+    title: "Day fifteen",
+    tags: [],
+    body: `
+Didn't realize I would be sailing a boat on the highway today. Why is there so much rain in California right now?
+
+I'd prefer not to sail the seven seas when running errands; thanks so much for the false hope of living in the good old sunny California.
+
+
+`
+  },
+
+{
+    date: "2026-12-29",
+    title: "Day fourteen",
+    tags: [],
+    body: `
+Just discovered that I am truly not one who is able to focus on work at night. Some people are just born morning people, and some are born to be night owls.
+
+I guess no more waiting until the late evening to do work, as I will NOT be successfully retaining any information.
+
+
+`
+  },
+
+{
+    date: "2026-12-28",
+    title: "Day thirteen",
+    tags: [],
+    body: `
+I believe it is a true skill to be able to balance school life and social life. It's a skill that people need to work on quite early.
+
+I know it's hard to do so, especially in your teenage years, but it pays off immensely when you grow older.
+
+
+`
+  },
+
+{
     date: "2026-12-27",
     title: "Day twelve",
     tags: [],
