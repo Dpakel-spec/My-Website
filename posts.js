@@ -22,6 +22,19 @@
 const POSTS = [
 
 {
+    date: "2026-12-31",
+    title: "Day sixteen",
+    tags: [],
+    body: `
+No lies told. I believe 2026 was the year where I learned the most about myself.
+
+Happy New Year to everyone reading this; stay safe tonight.
+
+
+`
+  },
+
+{
     date: "2026-12-30",
     title: "Day fifteen",
     tags: [],
